@@ -55,6 +55,13 @@ const resolve = cache(async (path: string): Promise<Resolved | null> => {
   return null;
 });
 
+// Section names that would read badly with the generic "<name> Malayalam News" title.
+const CATEGORY_TITLES: Record<string, string> = {
+  "malayalam-news-today": "Latest Malayalam News Today",
+  "theecho-malayalam-fact-check-portal": "Fact Check",
+  "malayalam-news-videos": "Malayalam News Videos",
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
   const r = await resolve((await params).slug.join("/"));
   if (!r) return {};
@@ -81,8 +88,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const name = r.kind === "category" ? r.cat.name : r.tag.name;
     const base = r.kind === "category" ? r.base : `/tag/${encodeURIComponent(r.tag.slug)}`;
     const path = r.page > 1 ? `${base}/page/${r.page}` : base;
-    const description = r.kind === "category" ? `${name}: the latest stories from The Echo.` : `Stories tagged ${name} on The Echo.`;
-    return { title: r.page > 1 ? `${name} (page ${r.page})` : name, description, alternates: { canonical: path }, openGraph: og({ title: name, description, path }) };
+    const heading = r.kind === "category" ? (CATEGORY_TITLES[r.cat.slug] ?? `${name} Malayalam News`) : name;
+    const description = r.kind === "category" ? `The latest ${name} stories and updates from The Echo, in Malayalam.` : `Stories tagged ${name} on The Echo.`;
+    return { title: r.page > 1 ? `${heading} (page ${r.page})` : heading, description, alternates: { canonical: path }, openGraph: og({ title: name, description, path }) };
   }
   const path = `/${encodeURIComponent(r.page.slug)}`;
   const description = describe("", r.page.content);

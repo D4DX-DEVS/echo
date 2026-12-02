@@ -10,8 +10,9 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || "https://theecholive.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: "The Echo — Malayalam News, Kerala Latest Updates", template: "%s | The Echo" },
-  description: "Echoing the unheard voices. Malayalam news from Kerala, India and the world.",
+  title: { default: "The Echo | Malayalam News: Kerala, India and World Updates", template: "%s | The Echo" },
+  description: "Echoing the unheard voices. Read Malayalam news from Kerala, India and the world: latest stories, national, international, sports, entertainment, technology, opinion and fact checks.",
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   openGraph: { siteName: "The Echo", type: "website", locale: "ml_IN", images: ["/logo.png"] },
   twitter: { card: "summary" },
 };

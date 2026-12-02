@@ -36,6 +36,11 @@ export default async function Footer() {
       <div className="border-t border-white/20">
         <div className="wrap py-4 flex flex-wrap gap-2 justify-between text-[0.8rem]">
           <span>© {new Date().getFullYear()} The Echo. All rights reserved.</span>
+          <nav aria-label="About and policies" className="flex flex-wrap gap-x-4">
+            {[["About", "/about"], ["Editorial Policy", "/editorial-policy"], ["Corrections", "/corrections-policy"], ["Privacy", "/privacy-policy"], ["Terms", "/terms"]].map(([n, h]) => (
+              <Link key={h} prefetch={false} href={h} className="inline-flex items-center min-h-[44px] hover:underline">{n}</Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

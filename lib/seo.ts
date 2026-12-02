@@ -1,4 +1,4 @@
-import { social } from "./site.ts";
+import { email, social } from "./site.ts";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://theecholive.com";
 export const siteName = "The Echo";
@@ -7,9 +7,14 @@ export const abs = (path: string) => `${siteUrl}${path}`;
 /** Stored post times are IST wall-clock (see lib/format.ts); sitemap, feed and schema.org need an explicit offset. */
 export const isoIST = (s: string) => (/Z$|[+-]\d\d:\d\d$/.test(s) ? s : `${s.length === 16 ? `${s}:00` : s}+05:30`);
 
-/** Meta description: the excerpt, else the start of the body text. */
-export const describe = (excerpt: string, html: string) =>
-  (excerpt.trim() || html.replace(/<[^>]+>/g, " ").replace(/&[#\w]+;/g, " ").replace(/\s+/g, " ").trim()).slice(0, 160);
+/** Meta description: the excerpt, else the start of the body text, cut at a word boundary (max 155 chars). */
+export const describe = (excerpt: string, html: string) => {
+  const t = excerpt.trim() || html.replace(/<[^>]+>/g, " ").replace(/&[#\w]+;/g, " ").replace(/\s+/g, " ").trim();
+  if (t.length <= 155) return t;
+  const cut = t.slice(0, 155);
+  const sp = cut.lastIndexOf(" ");
+  return `${cut.slice(0, sp > 100 ? sp : 155)}…`;
+};
 
 /** A page-level openGraph replaces the layout's, so shared fields are repeated here. */
 export const og = (o: { title: string; description: string; path: string; images?: string[] }) => ({
@@ -23,6 +28,10 @@ export const organization = {
   name: siteName,
   url: siteUrl,
   logo: { "@type": "ImageObject", url: abs("/logo.png") },
+  inLanguage: "ml",
+  publishingPrinciples: abs("/editorial-policy"),
+  correctionsPolicy: abs("/corrections-policy"),
+  contactPoint: { "@type": "ContactPoint", contactType: "editorial", email },
   sameAs: social.filter((s) => s.href.startsWith("http")).map((s) => s.href),
 };
 

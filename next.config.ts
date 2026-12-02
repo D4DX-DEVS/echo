@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
     // No host-based "noindex" for *.workers.dev: through the forwarder it would also be sent on theecholive.com itself.
     // Every page carries a canonical link to theecholive.com, which is what keeps the workers.dev copy out of the way.
     return [
+      { source: "/:path*", headers: [
+        { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      ] },
       { source: "/admin/:path*", headers: noindex },
       { source: "/api/:path*", headers: noindex },
       { source: "/share", headers: noindex },
