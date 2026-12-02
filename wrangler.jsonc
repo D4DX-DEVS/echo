@@ -5,7 +5,7 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://theecho.in",
+    "NEXT_PUBLIC_SITE_URL": "https://theecholive.com",
     "R2_PUBLIC_URL": "https://pub-b9cebca383e54a62bbd562b59d3c589d.r2.dev"
   },
   "d1_databases": [

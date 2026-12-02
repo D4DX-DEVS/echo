@@ -1,10 +1,10 @@
 // Usage: node --env-file=.env.local scripts/migrate-images.ts
-// Copies every theecho.in/wp-content/uploads image used by posts into R2 and rewrites the URLs in the DB.
+// Copies every theecholive.com/wp-content/uploads image used by posts into R2 and rewrites the URLs in the DB.
 // Safe to re-run: already-migrated URLs no longer match.
 import { q, run } from "../lib/db.ts";
 import { putFile } from "../lib/storage.ts";
 
-const RE = /https?:\/\/(?:www\.)?theecho\.in\/wp-content\/uploads\/[^\s"'<>)\\]+/g;
+const RE = /https?:\/\/(?:www\.)?theecholive\.com\/wp-content\/uploads\/[^\s"'<>)\\]+/g;
 const done = new Map<string, Promise<string>>();
 
 function migrate(url: string): Promise<string> {
@@ -25,7 +25,7 @@ function migrate(url: string): Promise<string> {
   return done.get(url)!;
 }
 
-const posts = await q<{ id: number; image: string; content: string }>("SELECT id,image,content FROM posts WHERE image LIKE '%theecho.in/wp-content%' OR content LIKE '%theecho.in/wp-content%'");
+const posts = await q<{ id: number; image: string; content: string }>("SELECT id,image,content FROM posts WHERE image LIKE '%/wp-content/uploads/%' OR content LIKE '%/wp-content/uploads/%'");
 console.log(`${posts.length} posts to process`);
 let n = 0;
 for (let i = 0; i < posts.length; i += 5) {

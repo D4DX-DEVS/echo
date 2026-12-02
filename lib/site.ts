@@ -1,7 +1,7 @@
 // Fill in `href` to show a social link in the header and footer; empty ones are hidden.
 import type { IconName } from "./icons";
 
-export const email = "mailtheecho.in@gmail.com";
+export const email = "mailtheecholive@gmail.com";
 
 export const social: { name: string; icon: IconName; href: string }[] = [
   { name: "YouTube", icon: "youtube", href: "" },

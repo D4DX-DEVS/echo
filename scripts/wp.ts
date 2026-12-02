@@ -1,5 +1,5 @@
 // Shared helpers for the WordPress import/sync scripts.
-export const WP = "https://theecho.in/wp-json/wp/v2";
+export const WP = "https://theecholive.com/wp-json/wp/v2";
 
 export const decode = (s: string) =>
   s

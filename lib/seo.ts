@@ -1,6 +1,6 @@
 import { social } from "./site.ts";
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://theecho.in";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://theecholive.com";
 export const siteName = "The Echo";
 export const abs = (path: string) => `${siteUrl}${path}`;
 

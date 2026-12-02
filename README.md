@@ -1,6 +1,6 @@
 # The Echo — Next.js
 
-Next.js 15 (App Router) rewrite of theecho.in. Vercel hosting, Cloudflare D1 (database) + R2 (images). Same URLs as WordPress (`/post-slug`, `/parent-cat/child-cat`).
+Next.js 15 (App Router) rewrite of theecholive.com. Vercel hosting, Cloudflare D1 (database) + R2 (images). Same URLs as WordPress (`/post-slug`, `/parent-cat/child-cat`).
 
 ## Local dev (no Cloudflare needed)
 ```bash
@@ -22,7 +22,7 @@ node --env-file=.env.local scripts/migrate-images.ts   # copies WP images to R2,
 ```
 
 ## Vercel
-Import the repo, add the same env vars (`ADMIN_PASSWORD`, `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`, `CF_*`, `D1_DATABASE_ID`, `R2_*`), deploy, then point the `theecho.in` domain at Vercel.
+Import the repo, add the same env vars (`ADMIN_PASSWORD`, `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`, `CF_*`, `D1_DATABASE_ID`, `R2_*`), deploy, then point the `theecholive.com` domain at Vercel.
 
 ## Notes
 - Uploads go through a Vercel function: 4 MB limit per image.

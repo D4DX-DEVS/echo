@@ -11,7 +11,7 @@ const rank = (id: number) => (id === 1 ? 0 : parent.get(id) ? 3 : [58].includes(
 
 let n = 0;
 for (let page = 1; ; page++) {
-  const res = await fetch(`https://theecho.in/wp-json/wp/v2/posts?per_page=100&page=${page}&_fields=id,categories`);
+  const res = await fetch(`https://theecholive.com/wp-json/wp/v2/posts?per_page=100&page=${page}&_fields=id,categories`);
   if (!res.ok) break;
   const posts: { id: number; categories: number[] }[] = await res.json();
   if (!posts.length) break;

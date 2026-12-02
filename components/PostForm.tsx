@@ -146,7 +146,7 @@ export default function PostForm({ cats, post, tags = "" }: { cats: Category[]; 
         </div>
         {post?.status === "published" && (
           <div className="text-sm font-medium">Facebook preview not updating?
-            <a href={`https://developers.facebook.com/tools/debug/?q=${encodeURIComponent(`${process.env.NEXT_PUBLIC_SITE_URL || "https://theecho.in"}/${encodeURIComponent(post.slug)}`)}`} target="_blank" rel="noreferrer" className="btn ghost sm mt-2 block text-center">Refresh Facebook preview</a>
+            <a href={`https://developers.facebook.com/tools/debug/?q=${encodeURIComponent(`${process.env.NEXT_PUBLIC_SITE_URL || "https://theecholive.com"}/${encodeURIComponent(post.slug)}`)}`} target="_blank" rel="noreferrer" className="btn ghost sm mt-2 block text-center">Refresh Facebook preview</a>
             <p className="text-xs text-muted font-normal mt-1">Opens Facebook&apos;s Sharing Debugger for this post. Click &quot;Scrape Again&quot; there, then share the link again.</p>
           </div>
         )}

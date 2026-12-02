@@ -1,10 +1,10 @@
 // Usage: node --env-file=.env scripts/import.ts [maxPosts]   full import (REPLACES existing posts, resets images/edits)
 //        node --env-file=.env scripts/import.ts --new          only posts newer than the newest one in the DB (safe to re-run)
-// Pulls categories, pages and posts from theecho.in's public WP REST API into the active DB (local sqlite or D1).
+// Pulls categories, pages and posts from theecholive.com's public WP REST API into the active DB (local sqlite or D1).
 import { initSchema, q, run } from "../lib/db.ts";
 import { hasVideo } from "../lib/content.ts";
 
-const WP = "https://theecho.in/wp-json/wp/v2";
+const WP = "https://theecholive.com/wp-json/wp/v2";
 const incremental = process.argv.includes("--new");
 const max = Number(process.argv.find((a) => /^d+$/.test(a)) || Infinity);
 

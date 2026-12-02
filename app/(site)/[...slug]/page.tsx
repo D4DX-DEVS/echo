@@ -149,7 +149,7 @@ export default async function Slug({ params }: { params: Promise<{ slug: string[
     showCat ? latest(5, { cats: withChildren(cats, showCat.id), exclude: [post.id] }) : Promise.resolve([]),
     latest(4, { cats: [post.category_id], exclude: [post.id] }),
   ]);
-  const url = `${process.env.NEXT_PUBLIC_SITE_URL || "https://theecho.in"}/${encodeURIComponent(post.slug)}`;
+  const url = `${process.env.NEXT_PUBLIC_SITE_URL || "https://theecholive.com"}/${encodeURIComponent(post.slug)}`;
   const card = "rounded-2xl bg-bg border border-line shadow-[0_1px_2px_rgba(17,60,80,0.06)] p-5";
 
   const byGenericDesk = !post.author.trim() || /^web desk$/i.test(post.author.trim());

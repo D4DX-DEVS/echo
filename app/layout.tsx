@@ -6,7 +6,7 @@ const anek = Anek_Malayalam({ subsets: ["malayalam", "latin"], variable: "--font
 // Titles: Anek Malayalam. Content: Noto Sans Malayalam.
 const noto = Noto_Sans_Malayalam({ subsets: ["malayalam", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-noto", display: "swap" });
 
-const site = process.env.NEXT_PUBLIC_SITE_URL || "https://theecho.in";
+const site = process.env.NEXT_PUBLIC_SITE_URL || "https://theecholive.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
